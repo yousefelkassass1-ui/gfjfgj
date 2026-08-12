@@ -8,12 +8,25 @@ export function loadSpintoData(): SpintoData {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      return {
-        ...INITIAL_SPINTO_DATA,
-        ...parsed,
-        branding: { ...(INITIAL_SPINTO_DATA.branding || {}), ...(parsed.branding || {}) },
-        config: { ...INITIAL_SPINTO_DATA.config, ...(parsed.config || {}) }
-      };
+      if (parsed && typeof parsed === 'object') {
+        return {
+          rooms: Array.isArray(parsed.rooms) ? parsed.rooms : INITIAL_SPINTO_DATA.rooms,
+          courses: Array.isArray(parsed.courses) ? parsed.courses : INITIAL_SPINTO_DATA.courses,
+          services: Array.isArray(parsed.services) ? parsed.services : INITIAL_SPINTO_DATA.services,
+          virtualOffices: Array.isArray(parsed.virtualOffices) ? parsed.virtualOffices : INITIAL_SPINTO_DATA.virtualOffices,
+          virtualServices: Array.isArray(parsed.virtualServices) ? parsed.virtualServices : INITIAL_SPINTO_DATA.virtualServices,
+          events: Array.isArray(parsed.events) ? parsed.events : INITIAL_SPINTO_DATA.events,
+          reviews: (parsed.reviews && Array.isArray(parsed.reviews.whatsapp) && Array.isArray(parsed.reviews.direct))
+            ? parsed.reviews 
+            : INITIAL_SPINTO_DATA.reviews,
+          users: (Array.isArray(parsed.users) && parsed.users.length > 0) ? parsed.users : INITIAL_SPINTO_DATA.users,
+          userThemes: (parsed.userThemes && typeof parsed.userThemes === 'object') ? parsed.userThemes : (INITIAL_SPINTO_DATA.userThemes || {}),
+          branding: { ...(INITIAL_SPINTO_DATA.branding || {}), ...(parsed.branding || {}) },
+          config: { ...INITIAL_SPINTO_DATA.config, ...(parsed.config || {}) },
+          logs: Array.isArray(parsed.logs) ? parsed.logs : (INITIAL_SPINTO_DATA.logs || []),
+          passwordResetOTPs: parsed.passwordResetOTPs || INITIAL_SPINTO_DATA.passwordResetOTPs || {}
+        };
+      }
     }
   } catch (err) {
     console.error('Error loading SPINTO storage:', err);
