@@ -1,0 +1,6 @@
+{
+  "name": "SprintO CoWorking Space - Start To Achieve",
+  "description": "مساحة العمل المشتركة SprintO - Start To Achieve لإدارة القاعات، الكورسات، الخدمات، وباقات المكتب الافتراضي والخدمات الرقمية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
